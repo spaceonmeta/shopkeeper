@@ -585,10 +585,7 @@
     // =========================================================
 
     addEventListener("keydown", e => {
-        const k = e.key.toLowerCase();
         const active = document.activeElement;
-
-        // Let text fields receive keyboard input normally.
         const typing = active && (
             active.tagName === "INPUT" ||
             active.tagName === "TEXTAREA" ||
@@ -596,15 +593,19 @@
         );
 
         if (typing) {
-            keys[k] = false;
+            Object.keys(keys).forEach(k => keys[k] = false);
             return;
         }
+
+        const k = e.key.toLowerCase();
 
         if ([
             "w", "a", "s", "d",
             "arrowup", "arrowdown",
             "arrowleft", "arrowright", " "
-        ].includes(k)) e.preventDefault();
+        ].includes(k)) {
+            e.preventDefault();
+        }
 
         keys[k] = true;
 
@@ -615,6 +616,17 @@
     });
 
     addEventListener("keyup", e => {
+        const active = document.activeElement;
+
+        if (
+            active &&
+            (
+                active.tagName === "INPUT" ||
+                active.tagName === "TEXTAREA" ||
+                active.isContentEditable
+            )
+        ) return;
+
         keys[e.key.toLowerCase()] = false;
     });
 
