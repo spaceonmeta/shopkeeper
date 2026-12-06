@@ -586,6 +586,19 @@
 
     addEventListener("keydown", e => {
         const k = e.key.toLowerCase();
+        const active = document.activeElement;
+
+        // Let text fields receive keyboard input normally.
+        const typing = active && (
+            active.tagName === "INPUT" ||
+            active.tagName === "TEXTAREA" ||
+            active.isContentEditable
+        );
+
+        if (typing) {
+            keys[k] = false;
+            return;
+        }
 
         if ([
             "w", "a", "s", "d",
