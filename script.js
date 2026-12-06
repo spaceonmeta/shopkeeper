@@ -584,18 +584,26 @@
     // CONTROLS
     // =========================================================
 
-    addEventListener("keydown", e => {
-        const active = document.activeElement;
-        const typing = active && (
-            active.tagName === "INPUT" ||
-            active.tagName === "TEXTAREA" ||
-            active.isContentEditable
-        );
 
-        if (typing) {
-            Object.keys(keys).forEach(k => keys[k] = false);
+    addEventListener("keydown", e => {
+        // Never let game controls process leaderboard text input.
+        if (
+            e.target instanceof HTMLElement &&
+            e.target.closest("#skLeaderboardOverlay input, #skLeaderboardOverlay textarea")
+        ) {
             return;
         }
+
+        const active = document.activeElement;
+
+        if (
+            active &&
+            (
+                active.tagName === "INPUT" ||
+                active.tagName === "TEXTAREA" ||
+                active.isContentEditable
+            )
+        ) return;
 
         const k = e.key.toLowerCase();
 
@@ -616,6 +624,13 @@
     });
 
     addEventListener("keyup", e => {
+        if (
+            e.target instanceof HTMLElement &&
+            e.target.closest("#skLeaderboardOverlay input, #skLeaderboardOverlay textarea")
+        ) {
+            return;
+        }
+
         const active = document.activeElement;
 
         if (
@@ -629,6 +644,7 @@
 
         keys[e.key.toLowerCase()] = false;
     });
+
 
     addEventListener("blur", () => {
         Object.keys(keys).forEach(k => keys[k] = false);
